@@ -109,13 +109,6 @@ public class CustomerController {
         return ResponseEntity.ok(Map.of("success", true));
     }
 
-    @GetMapping("/weather")
-    public ResponseEntity<?> getWeather(@RequestParam(value = "lat", required = false) Double lat,
-                                         @RequestParam(value = "lng", required = false) Double lng) {
-        Map<String, Object> data = customerService.getWeatherData(lat, lng);
-        return ResponseEntity.ok(data);
-    }
-
     @GetMapping("/corrections")
     public ResponseEntity<?> getAddressCorrections(@LoginUser User user) {
         return ResponseEntity.ok(customerService.getAddressCorrections(user));
